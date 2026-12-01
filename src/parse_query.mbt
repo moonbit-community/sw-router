@@ -1,7 +1,8 @@
 ///|
+#derive(Eq, Debug)
 pub suberror QueryParseError {
   InvalidCharacter(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for QueryParseError with fn output(self, logger) {

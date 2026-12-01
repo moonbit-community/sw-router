@@ -61,13 +61,14 @@ pub fn[A] router(
 /// PathParamAlreadyExists - Path parameter name is already used
 /// RouteShouldNotHaveQuery - Route pattern should not contain query string
 /// RouteShouldNotHaveFragment - Route pattern should not contain fragment
+#derive(Eq, Debug)
 pub suberror AddRouteError {
   ParseLocationError(LocationParseError)
   AlreadyExists(String)
   PathParamAlreadyExists(String)
   RouteShouldNotHaveQuery(String)
   RouteShouldNotHaveFragment(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for AddRouteError with fn output(self, logger) {
@@ -137,7 +138,7 @@ pub fn[A] Router::add_route(
       if self.registered_param_hashes.contains(segment.hash()) {
         raise AddRouteError::PathParamAlreadyExists(segment)
       }
-      self.registered_param_hashes.add(segment.hash())
+      self.registered_param_hashes.insert(segment.hash())
       let new_node = TrieNode::create_with_handler(handler)
       node.variable_child = Some((segment, new_node))
       new_node
@@ -184,11 +185,12 @@ pub fn[A] Router::add_routes(
 /// InvalidLocation - Failed to parse the request location
 /// InvalidQuery - Failed to parse query parameters
 /// RouteNotMatched - No matching route found for the location
+#derive(Eq, Debug)
 pub suberror DispatchError {
   InvalidLocation(LocationParseError)
   InvalidQuery(QueryParseError)
   RouteNotMatched(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for DispatchError with fn output(self, logger) {
