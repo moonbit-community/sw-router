@@ -49,10 +49,12 @@ test "router with and without trailing slash" {
 
 ///|
 test "reject two path parameters at the same level" {
-  let error = @test.expect_error(() => @sw_router.router([
-    ("/hello/:foo", fn(_path, _query, _fragment) { () }),
-    ("/hello/:bar", fn(_path, _query, _fragment) { () }),
-  ]))
+  let error = @test.expect_error(() => {
+    @sw_router.router([
+      ("/hello/:foo", fn(_path, _query, _fragment) { () }),
+      ("/hello/:bar", fn(_path, _query, _fragment) { () }),
+    ])
+  })
   assert_true(error is @sw_router.AddRouteError::AlreadyExists("/hello/:bar"))
 }
 

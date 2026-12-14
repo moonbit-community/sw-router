@@ -3,6 +3,7 @@
 type LocationTuple = (String, String?, String?)
 
 ///|
+#derive(Eq, Debug)
 pub suberror LocationParseError {
   ShouldStartWithSlash
   MoreThanOneQuery
@@ -10,7 +11,7 @@ pub suberror LocationParseError {
   FragmentBeforeQuery
   EmptyLocation
   InvalidCharacter(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for LocationParseError with fn output(self, logger) {
