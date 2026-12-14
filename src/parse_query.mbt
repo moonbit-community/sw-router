@@ -1,7 +1,8 @@
 ///|
+#derive(Eq, Debug)
 pub suberror QueryParseError {
   InvalidCharacter(Int32)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for QueryParseError with fn output(self, logger) {
@@ -82,10 +83,19 @@ test "parse_query/duplicate_keys" {
 }
 
 ///|
-test "panic parse_query/invalid_input" {
-  ignore(parse_query("=value")) // Empty key
-  ignore(parse_query("key=value& ")) // Space character
-  ignore(parse_query("&")) // Empty key
+test "parse_query/invalid_input" {
+  assert_eq(
+    @test.expect_error(() => parse_query("=value")),
+    QueryParseError::InvalidCharacter(0),
+  ) // Empty key
+  assert_eq(
+    @test.expect_error(() => parse_query("key=value& ")),
+    QueryParseError::InvalidCharacter(10),
+  ) // Space character
+  assert_eq(
+    @test.expect_error(() => parse_query("&")),
+    QueryParseError::InvalidCharacter(0),
+  ) // Empty key
 }
 
 ///|
@@ -105,6 +115,9 @@ test "parse_query/empty_value" {
 }
 
 ///|
-test "panic parse_query/invalid_character" {
-  ignore(parse_query("key1=value1&key with space=value2"))
+test "parse_query/invalid_character" {
+  assert_eq(
+    @test.expect_error(() => parse_query("key1=value1&key with space=value2")),
+    QueryParseError::InvalidCharacter(15),
+  )
 }
