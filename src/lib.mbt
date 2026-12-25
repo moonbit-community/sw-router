@@ -156,7 +156,7 @@ pub fn[A] Router::add_route(
       node = insert_path_segment(last_index, index, is_dynamic)
       last_index = index + 1
     }
-    if index > 0 && c == ':' && path.code_unit_at(index - 1) == '/' {
+    if index > 0 && c == ':' && path[index - 1] == '/' {
       is_dynamic = true
     }
   }
